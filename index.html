@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kopi Senja - Kehangatan dalam Setiap Tegukan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Icon Sosmed dan UI -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-brown: #5d4037;
+            --secondary-brown: #8d6e63;
+            --warm-cream: #f5f5dc;
+            --earth-tone: #d7ccc8;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #fafafa;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Hero Section Styling */
+        .hero-gradient {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-brown);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-brown);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(93, 64, 55, 0.3);
+        }
+
+        .menu-card {
+            transition: all 0.4s ease;
+            border: 1px solid transparent;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--earth-tone);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* FAQ Accordion Styling */
+        .faq-item {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, opacity 0.3s ease;
+            opacity: 0;
+        }
+
+        .faq-item.active .faq-content {
+            max-height: 300px;
+            opacity: 1;
+            margin-top: 1rem;
+        }
+
+        .sticky-nav {
+            backdrop-filter: blur(12px);
+            background-color: rgba(255, 255, 255, 0.85);
+            transition: all 0.3s ease;
+        }
+
+        /* Mobile Menu Navigation */
+        #mobile-menu {
+            transition: transform 0.3s ease-in-out;
+            transform: translateX(100%);
+        }
+        #mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        /* Fade-in Animation on Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Input Styling */
+        input:focus, textarea:focus {
+            border-color: var(--secondary-brown) !important;
+            box-shadow: 0 0 0 2px rgba(141, 110, 99, 0.2) !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-[100] sticky-nav border-b border-gray-100">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-xl md:text-2xl font-bold text-[#5d4037] flex items-center gap-2">
+                <i class="fas fa-coffee"></i> Kopi Senja.
+            </div>
+            
+            <!-- Desktop Links -->
+            <div class="hidden lg:flex space-x-8 font-medium text-gray-700">
+                <a href="#home" class="hover:text-[#8d6e63] transition-colors">Beranda</a>
+                <a href="#about" class="hover:text-[#8d6e63] transition-colors">Keunggulan</a>
+                <a href="#menu" class="hover:text-[#8d6e63] transition-colors">Menu</a>
+                <a href="#faq" class="hover:text-[#8d6e63] transition-colors">FAQ</a>
+                <a href="#order" class="hover:text-[#8d6e63] transition-colors">Pesan</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="#order" class="hidden sm:block btn-primary text-white px-6 py-2 rounded-full text-sm font-semibold">Pesan Sekarang</a>
+                <!-- Hamburger Menu Button -->
+                <button id="menu-toggle" class="lg:hidden text-[#5d4037] text-2xl focus:outline-none">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-white z-[110] flex flex-col p-8 lg:hidden">
+        <div class="flex justify-between items-center mb-12">
+            <div class="text-xl font-bold text-[#5d4037]"><i class="fas fa-coffee"></i> Kopi Senja.</div>
+            <button id="menu-close" class="text-2xl text-gray-800"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="flex flex-col space-y-6 text-xl font-semibold text-gray-800">
+            <a href="#home" class="mobile-link border-b border-gray-50 pb-2">Beranda</a>
+            <a href="#about" class="mobile-link border-b border-gray-50 pb-2">Keunggulan</a>
+            <a href="#menu" class="mobile-link border-b border-gray-50 pb-2">Menu</a>
+            <a href="#faq" class="mobile-link border-b border-gray-50 pb-2">FAQ</a>
+            <a href="#order" class="mobile-link border-b border-gray-50 pb-2">Pesan Sekarang</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient min-h-screen flex items-center justify-center text-center text-white px-6">
+        <div class="max-w-3xl">
+            <h1 class="text-4xl md:text-6xl lg:text-7xl mb-6 leading-tight">Temani Harimu dengan Kopi Terbaik</h1>
+            <p class="text-base md:text-lg lg:text-xl mb-10 font-light italic opacity-90">Rasakan kehangatan dan ketenangan dalam setiap tegukan dari biji kopi pilihan yang dipanggang sempurna.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#order" class="btn-primary px-10 py-4 rounded-full font-bold uppercase tracking-widest text-xs md:text-sm">Pesan Sekarang</a>
+                <a href="#menu" class="bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/30 px-10 py-4 rounded-full font-bold uppercase tracking-widest text-xs md:text-sm transition-all">Lihat Menu</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us Section -->
+    <section id="about" class="py-20 md:py-24 bg-white reveal">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl text-[#5d4037] mb-4">Mengapa Kopi Senja?</h2>
+                <div class="w-20 h-1 bg-[#8d6e63] mx-auto"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div class="text-center p-8 rounded-2xl hover:bg-[#fdfaf5] transition-colors">
+                    <div class="w-16 h-16 bg-[#f5f5dc] rounded-full flex items-center justify-center mx-auto mb-6 text-[#5d4037]">
+                        <i class="fas fa-leaf text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-[#5d4037]">Biji Kopi Pilihan</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm md:text-base">Kami bermitra langsung dengan petani lokal untuk memastikan setiap biji kopi memiliki kualitas grade A.</p>
+                </div>
+                <div class="text-center p-8 rounded-2xl hover:bg-[#fdfaf5] transition-colors">
+                    <div class="w-16 h-16 bg-[#f5f5dc] rounded-full flex items-center justify-center mx-auto mb-6 text-[#5d4037]">
+                        <i class="fas fa-wind text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-[#5d4037]">Aroma Khas & Premium</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm md:text-base">Teknik sangrai tradisional yang kami kembangkan menjaga profil rasa unik di setiap varian.</p>
+                </div>
+                <div class="text-center p-8 rounded-2xl hover:bg-[#fdfaf5] transition-colors">
+                    <div class="w-16 h-16 bg-[#f5f5dc] rounded-full flex items-center justify-center mx-auto mb-6 text-[#5d4037]">
+                        <i class="fas fa-mug-hot text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-[#5d4037]">Cocok Kapan Saja</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm md:text-base">Dari semangat pagi hingga ketenangan senja, kopi kami adalah teman setia aktivitasmu.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-20 md:py-24 bg-[#fdfaf5] reveal">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl text-[#5d4037] mb-4">Menu Signature</h2>
+                <p class="text-gray-500 text-sm md:text-base">Pilih rasa yang paling mendeskripsikan suasana hatimu saat ini.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Espresso -->
+                <div class="menu-card bg-white p-5 rounded-3xl shadow-sm">
+                    <div class="overflow-hidden rounded-2xl mb-5">
+                        <img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Espresso" class="w-full h-56 object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl font-bold text-[#5d4037]">Espresso</h3>
+                        <span class="text-[#8d6e63] font-bold">Rp 18k</span>
+                    </div>
+                    <p class="text-gray-500 text-sm italic">Ekstrak kopi murni yang intens.</p>
+                </div>
+                <!-- Latte -->
+                <div class="menu-card bg-white p-5 rounded-3xl shadow-sm">
+                    <div class="overflow-hidden rounded-2xl mb-5">
+                        <img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Latte" class="w-full h-56 object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl font-bold text-[#5d4037]">Latte</h3>
+                        <span class="text-[#8d6e63] font-bold">Rp 25k</span>
+                    </div>
+                    <p class="text-gray-500 text-sm italic">Susu creamy dengan sentuhan kopi lembut.</p>
+                </div>
+                <!-- Cappuccino -->
+                <div class="menu-card bg-white p-5 rounded-3xl shadow-sm">
+                    <div class="overflow-hidden rounded-2xl mb-5">
+                        <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Cappuccino" class="w-full h-56 object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl font-bold text-[#5d4037]">Cappuccino</h3>
+                        <span class="text-[#8d6e63] font-bold">Rp 25k</span>
+                    </div>
+                    <p class="text-gray-500 text-sm italic">Keseimbangan sempurna kopi dan busa.</p>
+                </div>
+                <!-- Es Kopi Susu -->
+                <div class="menu-card bg-white p-5 rounded-3xl shadow-sm">
+                    <div class="overflow-hidden rounded-2xl mb-5">
+                        <img src="https://files.catbox.moe/irotcm.jpg" alt="Es Kopi Susu" class="w-full h-56 object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl font-bold text-[#5d4037]">Es Kopi Susu</h3>
+                        <span class="text-[#8d6e63] font-bold">Rp 20k</span>
+                    </div>
+                    <p class="text-gray-500 text-sm italic">Gula aren otentik yang menyegarkan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 md:py-24 bg-white reveal">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl text-center mb-16 text-[#5d4037]">Suara Pelanggan</h2>
+            <div class="flex flex-wrap justify-center gap-8">
+                <div class="max-w-md w-full bg-[#fdfaf5] p-8 md:p-10 rounded-2xl border-l-4 border-[#8d6e63] shadow-sm">
+                    <div class="flex text-yellow-500 mb-4 text-sm">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="italic mb-6 text-gray-700 text-base md:text-lg">"Kopi susunya juara banget! Rasa manisnya pas dan kopinya masih berasa nendang. Pengiriman juga cepat!"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gray-200 rounded-full overflow-hidden">
+                             <img src="https://i.pravatar.cc/100?img=32" alt="Avatar Pelanggan">
+                        </div>
+                        <div>
+                            <div class="font-bold text-[#5d4037]">Sarah Amalia</div>
+                            <div class="text-xs text-gray-500">Freelance Designer</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="max-w-md w-full bg-[#fdfaf5] p-8 md:p-10 rounded-2xl border-l-4 border-[#8d6e63] shadow-sm">
+                    <div class="flex text-yellow-500 mb-4 text-sm">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="italic mb-6 text-gray-700 text-base md:text-lg">"Latte paling lembut yang pernah saya coba. Benar-benar teman kerja yang sempurna di rumah."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gray-200 rounded-full overflow-hidden">
+                             <img src="https://i.pravatar.cc/100?img=12" alt="Avatar Pelanggan">
+                        </div>
+                        <div>
+                            <div class="font-bold text-[#5d4037]">Budi Santoso</div>
+                            <div class="text-xs text-gray-500">Pegawai Swasta</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20 md:py-24 bg-[#fdfaf5] reveal">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl text-[#5d4037] mb-4">Pertanyaan Populer</h2>
+                <div class="w-16 h-1 bg-[#8d6e63] mx-auto"></div>
+            </div>
+            
+            <div class="grid gap-4">
+                <div class="faq-item bg-white p-6 rounded-2xl border border-gray-100 shadow-sm transition-all" onclick="toggleFaq(this)">
+                    <div class="flex justify-between items-center">
+                        <h4 class="font-bold text-[#5d4037] text-base md:text-lg">Apakah ada pengiriman ke seluruh Indonesia?</h4>
+                        <i class="fas fa-plus text-[#8d6e63] text-xs transition-transform duration-300"></i>
+                    </div>
+                    <div class="faq-content text-gray-600 text-sm md:text-base leading-relaxed">
+                        Ya! Kami menyediakan biji kopi sangrai (roasted beans) dalam kemasan khusus yang aman untuk dikirim ke seluruh penjuru Indonesia.
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white p-6 rounded-2xl border border-gray-100 shadow-sm transition-all" onclick="toggleFaq(this)">
+                    <div class="flex justify-between items-center">
+                        <h4 class="font-bold text-[#5d4037] text-base md:text-lg">Apakah ada pilihan menu non-kopi?</h4>
+                        <i class="fas fa-plus text-[#8d6e63] text-xs transition-transform duration-300"></i>
+                    </div>
+                    <div class="faq-content text-gray-600 text-sm md:text-base leading-relaxed">
+                        Tentu saja. Kami memiliki varian Matcha Premium dan Cokelat Klasik bagi Anda yang sedang ingin menikmati minuman tanpa kafein.
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white p-6 rounded-2xl border border-gray-100 shadow-sm transition-all" onclick="toggleFaq(this)">
+                    <div class="flex justify-between items-center">
+                        <h4 class="font-bold text-[#5d4037] text-base md:text-lg">Berapa lama masa simpan kopi botol?</h4>
+                        <i class="fas fa-plus text-[#8d6e63] text-xs transition-transform duration-300"></i>
+                    </div>
+                    <div class="faq-content text-gray-600 text-sm md:text-base leading-relaxed">
+                        Untuk rasa terbaik, kopi susu botol kami dapat disimpan selama 3 hari di dalam lemari es sejak tanggal produksi.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Section (CTA + Form) -->
+    <section id="order" class="py-20 md:py-24 bg-[#5d4037] text-white">
+        <div class="container mx-auto px-6 text-center">
+            <div class="max-w-2xl mx-auto">
+                <h2 class="text-3xl md:text-4xl mb-6">Pesan Kopi Senja Sekarang</h2>
+                <p class="mb-12 opacity-80 text-sm md:text-base">Silakan isi data di bawah ini untuk memulai pemesanan melalui admin WhatsApp kami.</p>
+                
+                <div class="bg-white text-gray-800 p-8 md:p-12 rounded-[40px] shadow-2xl relative overflow-hidden">
+                    <form id="orderForm" onsubmit="handleOrder(event)" class="relative z-10 grid gap-6 text-left">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600 mb-2 uppercase">Nama Lengkap</label>
+                            <input type="text" id="userName" required placeholder="Masukkan nama Anda" class="w-full px-5 py-4 rounded-xl border border-gray-200 focus:outline-none transition-all bg-gray-50 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600 mb-2 uppercase">Alamat Lengkap</label>
+                            <textarea id="userAddress" required placeholder="Contoh: Jl. Merpati No. 12, Jakarta" rows="3" class="w-full px-5 py-4 rounded-xl border border-gray-200 focus:outline-none transition-all bg-gray-50 text-sm"></textarea>
+                        </div>
+                        <div class="mt-4">
+                            <button type="submit" id="submitBtn" class="w-full btn-primary text-white font-bold py-5 rounded-xl uppercase tracking-widest flex items-center justify-center gap-3 transition-all text-sm">
+                                <i class="fab fa-whatsapp text-xl"></i>
+                                Lanjut ke WhatsApp
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 md:py-16 bg-[#2b1b17] text-white">
+        <div class="container mx-auto px-6 text-center">
+            <div class="text-2xl font-bold mb-6">Kopi Senja.</div>
+            <div class="flex justify-center space-x-6 mb-10">
+                <a href="#" class="hover:text-[#8d6e63] transition-all"><i class="fab fa-instagram text-xl"></i></a>
+                <a href="#" class="hover:text-[#8d6e63] transition-all"><i class="fab fa-tiktok text-xl"></i></a>
+                <a href="#" class="hover:text-[#8d6e63] transition-all"><i class="fab fa-facebook-f text-xl"></i></a>
+            </div>
+            <p class="text-gray-500 text-xs md:text-sm uppercase tracking-widest">
+                &copy; 2026 Kopi Senja - Semua Hak Dilindungi.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Logic
+        const menuToggle = document.getElementById('menu-toggle');
+        const menuClose = document.getElementById('menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuToggle.addEventListener('click', () => mobileMenu.classList.add('active'));
+        menuClose.addEventListener('click', () => mobileMenu.classList.remove('active'));
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.remove('active'));
+        });
+
+        // FAQ Accordion Logic
+        function toggleFaq(element) {
+            const isActive = element.classList.contains('active');
+            const icon = element.querySelector('i');
+            
+            // Tutup semua yang lain
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+                item.querySelector('i').classList.replace('fa-minus', 'fa-plus');
+            });
+
+            if (!isActive) {
+                element.classList.add('active');
+                icon.classList.replace('fa-plus', 'fa-minus');
+            }
+        }
+
+        // WhatsApp Order Logic
+        function handleOrder(event) {
+            event.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const name = document.getElementById('userName').value;
+            const address = document.getElementById('userAddress').value;
+            const phone = "6282362531937";
+
+            const message = `Halo Kopi Senja! 👋\n\nSaya ingin memesan kopi. Berikut data saya:\n\n👤 *Nama:* ${name}\n📍 *Alamat:* ${address}\n\nMohon dibantu konfirmasi pesanannya. Terima kasih! ☕`;
+            const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+            
+            btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Menghubungkan...`;
+            btn.disabled = true;
+
+            setTimeout(() => {
+                window.location.href = whatsappUrl;
+                setTimeout(() => {
+                    btn.innerHTML = `<i class="fab fa-whatsapp text-xl"></i> Lanjut ke WhatsApp`;
+                    btn.disabled = false;
+                }, 2000);
+            }, 800);
+        }
+
+        // Scroll Reveal Animation Logic
+        function reveal() {
+            const reveals = document.querySelectorAll(".reveal");
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                const elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+        reveal(); // Panggil sekali saat load
+
+        // Navbar Shadow logic
+        window.onscroll = function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-md');
+            } else {
+                nav.classList.remove('shadow-md');
+            }
+        };
+    </script>
+</body>
+</html>
